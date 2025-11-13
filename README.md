@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# B2B Storefront
+
+This is a **Next.js** project connecting to a Magento backend and displaying Contentful content.  
+The app includes:
+
+- Product Listing Page (PLP) with filters, sorting, and infinite scroll
+- Product Detail Page (PDP) with images, price, description, and related products
+- Dynamic content from Contentful
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
 
 ```bash
+# Using npm
+npm install
+
+# Using yarn
+yarn install
+
+# Using pnpm
+pnpm install
+
+
+### 2. Run Development Server
+
+# Using npm
 npm run dev
-# or
+
+# Using yarn
 yarn dev
-# or
+
+# Using pnpm
 pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
+ in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Using npm
+npm run build
+npm run start
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Deployment on Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Go to Vercel
+ and log in.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Click New Project and import your Git repository.
 
-## Deploy on Vercel
+3. Set Framework Preset to Next.js.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Add environment variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MAGENTO_API_URL
+CONTENTFUL_SPACE_ID
+CONTENTFUL_ACCESS_TOKEN
+
+
+5. Click Deploy.
+Your live URL will be available, e.g., https://your-project.vercel.app.
+
+
+### 5. Project Structure
+
+app/ – Next.js pages and layouts
+
+components/ – Reusable UI components
+
+lib/ – Services (Magento, Contentful) and utils
+
+public/ – Static assets
+
+tests/ – Unit and integration tests
+
+
+### 6. Environment Variables
+
+Create a .env.local file in the root of the project (do not commit this file) and add:
+
+NEXT_PUBLIC_MAGENTO_ENDPOINT=https://b2b.benuta.com/graphql
+MAGENTO_STORE_CODE=benuta_eu
+CONTENTFUL_SPACE_ID=h7glvg73k3lu
+CONTENTFUL_ACCESS_TOKEN=z_7sXvFIBly4R5cQ-xcZLsAgg4JcFxhw1VrWnych9bQ

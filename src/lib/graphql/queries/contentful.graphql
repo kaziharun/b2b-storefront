@@ -1,0 +1,16 @@
+# We'll use this in Version 4.0 with GraphQL Codegen
+query GetHeroBanner {
+  heroBannerCollection(limit: 1, order: sys_firstPublishedAt_DESC) {
+    items {
+      title
+      subtitle
+      ctaLabel
+      ctaUrl
+      image {
+        url
+        title
+        description
+      }
+    }
+  }
+}
